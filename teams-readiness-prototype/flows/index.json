@@ -1,0 +1,6 @@
+{
+  "flows": [
+    { "id": "internal_mobility", "title": "Internal Career Mobility", "path": "./flows/internal_mobility.json" },
+    { "id": "engineering_readiness", "title": "Engineering Readiness", "path": "./flows/engineering_readiness.json" }
+  ]
+}

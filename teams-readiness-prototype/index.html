@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineering Readiness (HTML prototype)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="viewport">
+      <div class="stage" aria-label="Teams frame (mock)">
+        <header class="titlebar" aria-label="Windows title bar">
+          <div class="titlebar__left">
+            <img class="titlebar__teams" alt="" src="./assets/figma/office_teams_24.svg" />
+          </div>
+
+          <div class="titlebar__center">
+            <div class="titlebar__nav">
+              <button class="titlebarIconBtn" type="button" aria-label="Back">
+                <img alt="" src="./assets/figma/title_chev_left.svg" />
+              </button>
+              <button class="titlebarIconBtn" type="button" aria-label="Forward">
+                <img alt="" src="./assets/figma/title_chev_right.svg" />
+              </button>
+            </div>
+
+            <div class="titlebar__search" aria-label="Search">
+              <img class="titlebar__searchIcon" alt="" src="./assets/figma/title_search.svg" />
+              <div class="titlebar__searchText">Search</div>
+            </div>
+          </div>
+
+          <div class="titlebar__right">
+            <button class="titlebarIconBtn" type="button" aria-label="More">
+              <img alt="" src="./assets/figma/title_more.svg" />
+            </button>
+            <div class="titlebar__avatar" aria-label="Profile">
+              <img alt="" src="./assets/figma/title_initials.png" />
+              <span class="titlebar__presence"></span>
+            </div>
+
+            <div class="titlebar__controls" aria-label="Window controls">
+              <button class="winCtrl" type="button" aria-label="Minimize"><span class="winCtrl__min"></span></button>
+              <button class="winCtrl" type="button" aria-label="Maximize">
+                <img alt="" src="./assets/figma/title_maximize.svg" />
+              </button>
+              <button class="winCtrl" type="button" aria-label="Close">
+                <img alt="" src="./assets/figma/title_close.svg" />
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <aside class="appbar" aria-label="App bar">
+          <div class="appbar__stack">
+            <button class="appbarTab" type="button" aria-label="Activity">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_activity.svg" />
+              </div>
+              <div class="appbarTab__label">Activity</div>
+              <div class="appbarTab__badge">1</div>
+            </button>
+            <button class="appbarTab" type="button" aria-label="Chat">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_chat.svg" />
+              </div>
+              <div class="appbarTab__label">Chat</div>
+              <div class="appbarTab__badge">1</div>
+            </button>
+            <button class="appbarTab" type="button" aria-label="Teams">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_teams.svg" />
+              </div>
+              <div class="appbarTab__label">Teams</div>
+            </button>
+            <button class="appbarTab" type="button" aria-label="Calendar">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_calendar.svg" />
+              </div>
+              <div class="appbarTab__label">Calendar</div>
+            </button>
+            <button class="appbarTab" type="button" aria-label="Calls">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_calls.svg" />
+              </div>
+              <div class="appbarTab__label">Calls</div>
+            </button>
+            <button class="appbarTab" type="button" aria-label="Files">
+              <div class="appbarTab__icon">
+                <img alt="" src="./assets/figma/appbar_files.svg" />
+              </div>
+              <div class="appbarTab__label">Files</div>
+            </button>
+
+            <button class="appbarTab appbarTab--selected" type="button" aria-label="Employee (selected)">
+              <div class="appbarTab__selectedBar"></div>
+              <img class="appbarTab__employeeIcon" alt="" src="./assets/figma/employee_icon.svg" />
+              <div class="appbarTab__label appbarTab__label--selected">Employee</div>
+            </button>
+
+            <button class="appbarTab" type="button" aria-label="Apps">
+              <div class="appbarTab__icon"></div>
+              <div class="appbarTab__label">Apps</div>
+            </button>
+          </div>
+          <img class="appbar__shadow" alt="" src="./assets/figma/appbar_shadow.png" />
+        </aside>
+
+        <div class="mainArea">
+          <header class="headerV2" aria-label="Header">
+            <div class="headerV2__avatar">
+              <img alt="" src="./assets/figma/header_avatar_bg.png" />
+            </div>
+            <div class="headerV2__left">
+              <div class="headerV2__title">Employee Service</div>
+              <nav class="headerV2__tabs" aria-label="Tabs">
+                <button class="tab tab--active" type="button">Ask Agentforce</button>
+                <button class="tab" type="button">My Tickets</button>
+                  <button class="tab" type="button">Approval</button>
+                <button class="tab" type="button">Feed</button>
+              </nav>
+            </div>
+            <div class="headerV2__right">
+              <div class="headerV2__portal">
+                <span>Portal 1</span>
+                <span class="headerV2__chev">▾</span>
+              </div>
+              <div class="headerV2__iconBtns">
+                <button class="headerIconBtn" type="button" aria-label="Open in new window">
+                  <img alt="" src="./assets/figma/header_icon_window_new.svg" />
+                </button>
+                <button class="headerIconBtn" type="button" aria-label="More">
+                  <img alt="" src="./assets/figma/header_icon_more.svg" />
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div class="canvasArea">
+          <aside class="sidebar" aria-label="Chats">
+            <div class="sidebar__divider"></div>
+            <div class="sidebar__content">
+              <div class="sidebar__section">
+                <img class="sidebar__caret" alt="" src="./assets/figma/caret.svg" />
+                <div class="sidebar__sectionTitle">Chats</div>
+              </div>
+              <div class="sidebar__item sidebar__item--active" id="activeChatTitle">Skills Overview</div>
+              <div class="sidebar__item">Where can I access theb..</div>
+            </div>
+          </aside>
+
+          <main class="canvas" aria-label="Chat canvas">
+            <div class="home" id="home" aria-label="Home"></div>
+            <div class="thread" id="thread" aria-label="Thread" hidden></div>
+          </main>
+          </div>
+        </div>
+
+        <aside class="sidePanel" id="sidePanel" aria-label="Side panel" hidden>
+          <div class="sidePanel__header">
+            <div class="sidePanel__title" id="sidePanelTitle">Role Details</div>
+            <button class="sidePanel__close" id="sidePanelClose" type="button" aria-label="Close panel">
+              <img alt="" src="./assets/figma/panel_close.svg" />
+            </button>
+          </div>
+          <div class="sidePanel__body" id="sidePanelBody"></div>
+        </aside>
+
+        <div class="compose" aria-label="Compose bar">
+      <div class="compose__box">
+        <input
+          id="composerInput"
+          class="compose__input"
+          type="text"
+          placeholder="Ask for anything..."
+          aria-label="Message"
+        />
+      </div>
+      <div class="compose__footer">
+        <div class="compose__tools" aria-label="Tools">
+          <button class="toolBtn" type="button" aria-label="Format">
+            <img alt="" src="./assets/figma/compose_format.svg" />
+          </button>
+          <button class="toolBtn" type="button" aria-label="Attach">
+            <img alt="" src="./assets/figma/compose_attach.svg" />
+          </button>
+          <button class="toolBtn" type="button" aria-label="Emoji">
+            <img alt="" src="./assets/figma/compose_emoji.svg" />
+          </button>
+          <button class="toolBtn" type="button" aria-label="GIF">
+            <img alt="" src="./assets/figma/compose_gif.svg" />
+          </button>
+          <button class="toolBtn" type="button" aria-label="Sticker">
+            <img alt="" src="./assets/figma/compose_sticker.svg" />
+          </button>
+          <button class="toolBtn" type="button" aria-label="Calendar">
+            <img alt="" src="./assets/figma/compose_calendar.svg" />
+          </button>
+        </div>
+        <button class="sendBtn" id="sendBtn" type="button" aria-label="Send">
+          <img alt="" src="./assets/figma/compose_send.svg" />
+        </button>
+      </div>
+      <div class="compose__hint" id="hint"></div>
+    </div>
+
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Prototype controls">
+      <button class="controlBtn" id="restartBtn" type="button">Restart</button>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+

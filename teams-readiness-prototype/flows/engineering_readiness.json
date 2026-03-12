@@ -1,0 +1,83 @@
+{
+  "id": "engineering_readiness",
+  "title": "Engineering Readiness",
+  "persona": { "name": "Julia", "role": "Engineering Manager" },
+  "entry": {
+    "title": "How can I help you today, Julia?",
+    "subtitle": "Ask about team readiness, skill gaps, or accelerated learning to support your next initiative.",
+    "suggestedActions": [
+      {
+        "id": "skillsOverview",
+        "label": "Show me the skills overview for my engineering team",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "Show me the skills overview for my engineering team" }
+      },
+      {
+        "id": "gaps",
+        "label": "For our upcoming AI feature, what are the top skill gaps?",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "For our upcoming AI feature, what are the top skill gaps?" }
+      }
+    ],
+    "send": {
+      "type": "byIntent",
+      "intents": [
+        { "matchText": "skills overview", "nextStepId": "step_skills_answer" },
+        { "matchText": "skill gaps", "nextStepId": "step_gaps_answer" },
+        { "matchText": "ai feature", "nextStepId": "step_gaps_answer" }
+      ],
+      "fallbackStepId": "step_skills_answer"
+    }
+  },
+  "steps": [
+    {
+      "id": "step_skills_question",
+      "role": "user",
+      "text": "Show me the skills overview for my engineering team",
+      "attachments": [],
+      "chips": [],
+      "actions": [],
+      "next": { "type": "linear", "nextStepId": "step_skills_answer" }
+    },
+    {
+      "id": "step_skills_answer",
+      "role": "agent",
+      "text": "Got it. I’ll pull a skills overview for your engineering team using Cornerstone Workforce Intelligence.",
+      "attachments": [
+        { "type": "skillsOverviewCard" }
+      ],
+      "chips": [
+        { "id": "askGaps", "label": "For our upcoming AI feature, what are the top skill gaps?", "behavior": { "type": "jumpToStep", "stepId": "step_gaps_question" } }
+      ],
+      "actions": [],
+      "next": {
+        "type": "byIntent",
+        "intents": [
+          { "matchText": "skill gaps", "nextStepId": "step_gaps_question" },
+          { "matchText": "ai feature", "nextStepId": "step_gaps_question" }
+        ],
+        "fallbackStepId": "step_gaps_question"
+      }
+    },
+    {
+      "id": "step_gaps_question",
+      "role": "user",
+      "text": "For our upcoming AI feature, what are the top skill gaps?",
+      "attachments": [],
+      "chips": [],
+      "actions": [],
+      "next": { "type": "linear", "nextStepId": "step_gaps_answer" }
+    },
+    {
+      "id": "step_gaps_answer",
+      "role": "agent",
+      "text": "I mapped your initiative requirements to current coverage. AI readiness is still emerging, which suggests a gap for upcoming AI-driven initiatives.",
+      "attachments": [
+        { "type": "imageCard", "title": "Sample: Cloud expertise signal", "imageSrc": "./assets/figma/trend_cloud.svg", "alt": "Sample chart" }
+      ],
+      "chips": [],
+      "actions": [],
+      "next": null
+    }
+  ]
+}

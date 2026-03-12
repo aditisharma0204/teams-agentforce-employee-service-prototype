@@ -1,0 +1,189 @@
+{
+  "id": "internal_mobility",
+  "title": "Internal Career Mobility",
+  "persona": { "name": "Zach", "role": "SWE" },
+  "entry": {
+    "title": "How can I help you today, Zach?",
+    "subtitle": "This is your go-to space for managing everything related to your employee experience - submit requests, and stay updated, all in one place",
+    "suggestedActions": [
+      {
+        "id": "jobs",
+        "label": "Internal job openings that match my career goals",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "Are there any internal job openings that match my career goals?" }
+      },
+      {
+        "id": "training",
+        "label": "Start from vision to product training session",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "I want to start from vision to product training. What should I do first?" }
+      },
+      {
+        "id": "printer",
+        "label": "How do I connect to the office printer?",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "How do I connect to the office printer?" }
+      },
+      {
+        "id": "onboarding",
+        "label": "Review Julia’s Onboarding Guide",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "Can you share Julia’s onboarding guide?" }
+      },
+      {
+        "id": "oneOnOnes",
+        "label": "Set up some 1:1s with your manager",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "Help me set up some 1:1s with my manager" }
+      },
+      {
+        "id": "vpn",
+        "label": "How to connect to the company network remotely?",
+        "iconSrc": "./assets/figma/sparkles.svg",
+        "behavior": { "type": "prefillComposer", "text": "How do I connect to the company network remotely?" }
+      }
+    ],
+    "send": {
+      "type": "byIntent",
+      "intents": [
+        { "matchText": "internal job openings", "nextStepId": "step_job_answer" },
+        { "matchText": "job openings", "nextStepId": "step_job_answer" },
+        { "matchText": "career goals", "nextStepId": "step_job_answer" }
+      ],
+      "fallbackStepId": "step_job_answer"
+    }
+  },
+  "steps": [
+    {
+      "id": "step_job_question",
+      "role": "user",
+      "text": "Are there any internal job openings that match my career goals?",
+      "attachments": [],
+      "chips": [],
+      "actions": [],
+      "next": { "type": "linear", "nextStepId": "step_job_answer" }
+    },
+    {
+      "id": "step_job_answer",
+      "role": "agent",
+      "text": "Yes. Based on your profile and recent work, here are internal roles you match, plus a targeted upskilling path to improve your match score. These recommendations combine Salesforce Agentforce context with Cornerstone learning insights.",
+      "attachments": [
+        {
+          "type": "jobRecommendationsCard",
+          "headerTitle": "Job Recommendations",
+          "headerSubtitle": "Powered by Cornerstone",
+          "brandIconSrc": "./assets/figma/CSOD-icon-entity.svg",
+          "jobs": [
+            {
+              "title": "Senior Software Engineer – AI Platform",
+              "matchPercent": 82,
+              "summary": "Helps organizations implement AI-powered solutions by translating business needs into practical AI applications.",
+              "whyFit": "Your background in product discovery, data analysis, and cross-functional collaboration aligns well with roles that bridge business strategy and AI technologies.",
+              "skillsHave": ["Product discovery", "Data analysis", "Stakeholder alignment"],
+              "skillsNeed": ["AI/ML fundamentals", "Prompt design for AI systems"],
+              "keyResponsibilities": [
+                "Identify opportunities to apply AI capabilities in products",
+                "Collaborate with engineering teams on AI solutions",
+                "Translate business needs into technical requirements",
+                "Evaluate performance and adoption of AI features"
+              ],
+              "skillsToBuildNext": [
+                "Machine learning fundamentals",
+                "Prompt design and AI interaction patterns",
+                "Applied AI product strategy"
+              ],
+              "suggestedLearnings": [
+                {
+                  "tag": "Artificial Intelligence",
+                  "duration": "5h",
+                  "title": "AI Fundamentals for Product Professionals",
+                  "dueDate": "March 3, 2026",
+                  "status": "Active",
+                  "thumbSrc": "./assets/figma/panel_course_thumb.png"
+                },
+                {
+                  "tag": "Artificial Intelligence",
+                  "duration": "5h",
+                  "title": "Prompt Design for Intelligent Apps",
+                  "dueDate": "March 3, 2026",
+                  "status": "Active",
+                  "thumbSrc": "./assets/figma/panel_course_thumb.png"
+                }
+              ],
+              "actions": [
+                { "id": "exploreRole", "label": "Explore role", "behavior": { "type": "jumpToStep", "stepId": "step_job_matches" } },
+                { "id": "saveForLater", "label": "Save for later", "behavior": { "type": "prefillComposer", "text": "Save this role for later" } },
+                { "id": "seeLearningPath", "label": "See learning path", "behavior": { "type": "jumpToStep", "stepId": "step_upskill" } }
+              ]
+            },
+            {
+              "title": "Platform Strategy Lead",
+              "matchPercent": 68,
+              "summary": "Defines platform strategy and works with engineering teams to scale core capabilities across products.",
+              "whyFit": "Your experience prioritizing roadmaps and working across engineering and business aligns with platform strategy roles that drive execution across teams.",
+              "skillsHave": ["Roadmapping", "Cross-functional collaboration", "Execution planning"],
+              "skillsNeed": ["Platform operating models", "AI product strategy"],
+              "actions": [
+                { "id": "exploreRole2", "label": "Explore role", "behavior": { "type": "jumpToStep", "stepId": "step_job_matches" } },
+                { "id": "saveForLater2", "label": "Save for later", "behavior": { "type": "prefillComposer", "text": "Save this role for later" } },
+                { "id": "seeLearningPath2", "label": "See learning path", "behavior": { "type": "jumpToStep", "stepId": "step_upskill" } }
+              ]
+            }
+          ]
+        }
+      ],
+      "chips": [
+        {
+          "id": "seeMatches",
+          "label": "Show top matches",
+          "behavior": { "type": "jumpToStep", "stepId": "step_job_matches" }
+        },
+        {
+          "id": "upskill",
+          "label": "How can I upskill quickly?",
+          "behavior": { "type": "jumpToStep", "stepId": "step_upskill" }
+        }
+      ],
+      "actions": [],
+      "next": {
+        "type": "byIntent",
+        "intents": [
+          { "matchText": "top matches", "nextStepId": "step_job_matches" },
+          { "matchText": "matches", "nextStepId": "step_job_matches" },
+          { "matchText": "upskill", "nextStepId": "step_upskill" },
+          { "matchText": "upskilling", "nextStepId": "step_upskill" }
+        ],
+        "fallbackStepId": "step_job_matches"
+      }
+    },
+    {
+      "id": "step_job_matches",
+      "role": "agent",
+      "text": "Top matches (sample):\n- Product Engineer — 82% match\n- Platform Engineer — 76% match\n- Frontend Engineer — 71% match",
+      "attachments": [],
+      "chips": [
+        { "id": "nextUpskill", "label": "Give me an upskilling plan", "behavior": { "type": "jumpToStep", "stepId": "step_upskill" } }
+      ],
+      "actions": [],
+      "next": {
+        "type": "byIntent",
+        "intents": [
+          { "matchText": "upskill", "nextStepId": "step_upskill" },
+          { "matchText": "plan", "nextStepId": "step_upskill" }
+        ],
+        "fallbackStepId": "step_upskill"
+      }
+    },
+    {
+      "id": "step_upskill",
+      "role": "agent",
+      "text": "Here’s a short, accelerated upskilling plan tailored to the role(s) you’re closest to. I’ll prioritize high-impact skills first, then recommend the fastest Cornerstone learning to close remaining gaps.",
+      "attachments": [
+        { "type": "imageCard", "title": "Sample: AI readiness signal", "imageSrc": "./assets/figma/trend_ai.svg", "alt": "Sample chart" }
+      ],
+      "chips": [],
+      "actions": [],
+      "next": null
+    }
+  ]
+}
